@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Contexto Económico - UMSA</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Simulador Web: Abastecimiento, Precios y Consumo Familiar</h1>
+        <p>Estrategias interactivas y modelos matemáticos frente al contexto macroeconómico actual</p>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Dashboard Principal</button>
+        <button class="tab-btn" onclick="openModal('modal-carburante')">⛽ Carburantes</button>
+        <button class="tab-btn" onclick="openModal('modal-alimentos')">🌾 Alimentos</button>
+        <button class="tab-btn" onclick="openModal('modal-transporte')">🚌 Transporte</button>
+        <button class="tab-btn" onclick="openModal('modal-compras')">🛒 Presupuesto</button>
+        <button class="tab-btn" onclick="openModal('modal-escasez')">🚨 Efecto Rumor</button>
+        <button class="tab-btn" onclick="openModal('modal-poder')">📉 Salario Real</button>
+    </nav>
+
+    <main>
+        
+        <section class="contexto-introduccion">
+            <h2>Contexto del Desafío</h2>
+            <p>La presente aplicación web interactiva es una herramienta educativa diseñada para analizar y comprender de forma cuantitativa, mediante modelos matemáticos sencillos, cómo los factores de distribución, bloqueos, especulación e inflación impactan directamente en la economía doméstica y la toma de decisiones familiares.</p>
+        </section>
+
+        <section class="dashboard-grid">
+            
+            <article class="card" onclick="openModal('modal-carburante')">
+                <div class="card-icon">⛽</div>
+                <h3>Abastecimiento de Carburantes</h3>
+                <p>Monitorea la autonomía de reservas críticas en estaciones de servicio bajo ritmos de sobredemanda.</p>
+                <span class="card-link">Abrir simulador &rarr;</span>
+            </article>
+
+            <article class="card" onclick="openModal('modal-alimentos')">
+                <div class="card-icon">🌾</div>
+                <h3>Precios de Alimentos</h3>
+                <p>Calcula el índice inflacionario mensual y el sobreprecio acumulado en la canasta familiar básica.</p>
+                <span class="card-link">Abrir simulador &rarr;</span>
+            </article>
+
+            <article class="card" onclick="openModal('modal-transporte')">
+                <div class="card-icon">🚌</div>
+                <h3>Costos de Transporte</h3>
+                <p>Evalúa el incremento de gastos logísticos operativos causados por desvíos de rutas o bloqueos.</p>
+                <span class="card-link">Abrir simulador &rarr;</span>
+            </article>
+
+            <article class="card" onclick="openModal('modal-compras')">
+                <div class="card-icon">🛒</div>
+                <h3>Presupuesto de Compras</h3>
+                <p>Verifica la viabilidad y solvencia financiera de adquisiciones planificadas frente al dinero disponible.</p>
+                <span class="card-link">Abrir simulador &rarr;</span>
+            </article>
+
+            <article class="card" onclick="openModal('modal-escasez')">
+                <div class="card-icon">🚨</div>
+                <h3>Efecto Rumor y Escasez</h3>
+                <p>Simula el quiebre de stock de inventarios comerciales ante compras desmedidas por pánico.</p>
+                <span class="card-link">Abrir simulador &rarr;</span>
+            </article>
+
+            <article class="card" onclick="openModal('modal-poder')">
+                <div class="card-icon">📉</div>
+                <h3>Poder Adquisitivo</h3>
+                <p>Mide el porcentaje de contracción del salario real frente al encarecimiento del costo de vida.</p>
+                <span class="card-link">Abrir simulador &rarr;</span>
+            </article>
+
+        </section>
+
+        <section class="casos-seccion">
+            <h2>📋 Casos de Estudio para Probar</h2>
+            <p>Utiliza estos valores de prueba predefinidos dentro de los formularios interactivos de las ventanas flotantes para validar la precisión matemática del sistema:</p>
+            
+            <div class="casos-grid">
+                <div class="caso-item">
+                    <h4>Caso 1: Reserva de Carburante</h4>
+                    <p><strong>Inicial:</strong> 10,000L | <strong>Consumo:</strong> 1,200L | <strong>Reabasto:</strong> 300L | <strong>Crítico:</strong> 2,000L</p>
+                </div>
+                <div class="caso-item">
+                    <h4>Caso 2: Inflación Alimentos</h4>
+                    <p><strong>Arroz:</strong> Anterior 8 Bs -> Actual 11 Bs | Consumo Mensual: 10 unidades</p>
+                </div>
+                <div class="caso-item">
+                    <h4>Caso 3: Transporte con Desvío</h4>
+                    <p><strong>Normal:</strong> 10 km | <strong>Desvío:</strong> 16 km | <strong>Costo/km:</strong> 2 Bs | <strong>Viajes/sem:</strong> 5</p>
+                </div>
+                <div class="caso-item">
+                    <h4>Caso 4: Presupuesto Familiar</h4>
+                    <p><strong>Disponible:</strong> 500 Bs | <strong>Total Compra:</strong> 580 Bs (Resultado esperado: No alcanza)</p>
+                </div>
+                <div class="caso-item">
+                    <h4>Caso 5: Rumor de Escasez</h4>
+                    <p><strong>Demanda Normal:</strong> 100 u | <strong>Rumor:</strong> +40% | <strong>Stock Físico:</strong> 120 u</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="modal-carburante" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'modal-carburante')">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal-carburante')">&times;</span>
+            <h2>⛽ Abastecimiento de Carburantes</h2>
+            <p class="contexto">Calcula cuántos días durará la reserva crítica de combustible en base a la oferta y demanda.</p>
+            <div class="modal-grid">
+                <form id="form-carburante" onsubmit="event.preventDefault(); calcularCarburante();">
+                    <div class="form-group"><label>Reserva Inicial (Litros):</label><input type="number" id="carb-inicial" required min="0"></div>
+                    <div class="form-group"><label>Consumo Diario Base (Litros):</label><input type="number" id="carb-consumo" required min="1"></div>
+                    <div class="form-group"><label>Reabastecimiento Diario (Litros):</label><input type="number" id="carb-reabasto" required min="0"></div>
+                    <div class="form-group"><label>Nivel de Alerta Crítica (Litros):</label><input type="number" id="carb-critico" required min="0"></div>
+                    <div class="btn-group">
+                        <button type="submit">Calcular</button>
+                        <button type="button" class="btn-clear" onclick="limpiarFormulario('form-carburante', 'res-carburante')">Limpiar</button>
+                    </div>
+                </form>
+                <div class="resultado-box" id="res-carburante"><h3>Resultados:</h3><p>Introduce datos válidos para procesar.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-alimentos" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'modal-alimentos')">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal-alimentos')">&times;</span>
+            <h2>🌾 Inflación en Alimentos Básicos</h2>
+            <p class="contexto">Determina el gasto extra mensual generado por variaciones imprevistas en los precios.</p>
+            <div class="modal-grid">
+                <form id="form-alimentos" onsubmit="event.preventDefault(); calcularAlimentos();">
+                    <div class="form-group"><label>Nombre del Producto:</label><input type="text" id="ali-producto" required placeholder="Ej. Arroz"></div>
+                    <div class="form-group"><label>Precio de Referencia Anterior (Bs):</label><input type="number" id="ali-inicial" step="0.1" required min="0"></div>
+                    <div class="form-group"><label>Precio de Mercado Actual (Bs):</label><input type="number" id="ali-actual" step="0.1" required min="0"></div>
+                    <div class="form-group"><label>Cantidad de Consumo Semanal:</label><input type="number" id="ali-cantidad" required min="1"></div>
+                    <div class="form-group"><label>Semanas Calculadas al Mes:</label><input type="number" id="ali-semanas" required min="1" max="5" value="4"></div>
+                    <div class="btn-group">
+                        <button type="submit">Calcular Impacto</button>
+                        <button type="button" class="btn-clear" onclick="limpiarFormulario('form-alimentos', 'res-alimentos')">Limpiar</button>
+                    </div>
+                </form>
+                <div class="resultado-box" id="res-alimentos"><h3>Resultados:</h3><p>Introduce datos válidos para procesar.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-transporte" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'modal-transporte')">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal-transporte')">&times;</span>
+            <h2>🚌 Costos Operativos de Transporte</h2>
+            <p class="contexto">Estima las pérdidas e incrementos en rutas que sufren modificaciones o desvíos por bloqueos.</p>
+            <div class="modal-grid">
+                <form id="form-transporte" onsubmit="event.preventDefault(); calcularTransporte();">
+                    <div class="form-group"><label>Distancia Lineal Habitual (Km):</label><input type="number" id="trans-normal" required min="1"></div>
+                    <div class="form-group"><label>Distancia con Desvío / Bloqueo (Km):</label><input type="number" id="trans-desvio" required min="1"></div>
+                    <div class="form-group"><label>Costo de Operación por Km (Bs):</label><input type="number" id="trans-costo" step="0.1" required min="0"></div>
+                    <div class="form-group"><label>Frecuencia de Viajes Semanales:</label><input type="number" id="trans-viajes" required min="1"></div>
+                    <div class="btn-group">
+                        <button type="submit">Analizar Costos</button>
+                        <button type="button" class="btn-clear" onclick="limpiarFormulario('form-transporte', 'res-transporte')">Limpiar</button>
+                    </div>
+                </form>
+                <div class="resultado-box" id="res-transporte"><h3>Resultados:</h3><p>Introduce datos válidos para procesar.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-compras" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'modal-compras')">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal-compras')">&times;</span>
+            <h2>🛒 Presupuesto de Adquisiciones</h2>
+            <p class="contexto">Estudio de liquidez familiar para transacciones y canastas familiares planificadas.</p>
+            <div class="modal-grid">
+                <form id="form-compras" onsubmit="event.preventDefault(); calcularCompras();">
+                    <div class="form-group"><label>Presupuesto Máximo Disponible (Bs):</label><input type="number" id="comp-presupuesto" required min="0"></div>
+                    <div class="form-group"><label>Costo de la Compra Proyectada (Bs):</label><input type="number" id="comp-total" required min="0"></div>
+                    <div class="btn-group">
+                        <button type="submit">Verificar Capacidad</button>
+                        <button type="button" class="btn-clear" onclick="limpiarFormulario('form-compras', 'res-compras')">Limpiar</button>
+                    </div>
+                </form>
+                <div class="resultado-box" id="res-compras"><h3>Resultados:</h3><p>Introduce datos válidos para procesar.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-escasez" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'modal-escasez')">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal-escasez')">&times;</span>
+            <h2>🚨 Simulación de Compras por Pánico</h2>
+            <p class="contexto">Modelado matemático del impacto de un rumor sobre el inventario físico de las tiendas comerciales.</p>
+            <div class="modal-grid">
+                <form id="form-escasez" onsubmit="event.preventDefault(); calcularEscasez();">
+                    <div class="form-group"><label>Demanda Normal Unitaria:</label><input type="number" id="esc-demanda" required min="1"></div>
+                    <div class="form-group"><label>Porcentaje de Incremento por Alarma (%):</label><input type="number" id="esc-porcentaje" required min="0"></div>
+                    <div class="form-group"><label>Stock Total de Inventario Real:</label><input type="number" id="esc-stock" required min="0"></div>
+                    <div class="form-group"><label>Número de Familias Compradoras:</label><input type="number" id="esc-familias" required min="1" value="1"></div>
+                    <div class="btn-group">
+                        <button type="submit">Correr Simulación</button>
+                        <button type="button" class="btn-clear" onclick="limpiarFormulario('form-escasez', 'res-escasez')">Limpiar</button>
+                    </div>
+                </form>
+                <div class="resultado-box" id="res-escasez"><h3>Resultados:</h3><p>Introduce datos válidos para procesar.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-poder" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'modal-poder')">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('modal-poder')">&times;</span>
+            <h2>📉 Contracción del Poder Adquisitivo</h2>
+            <p class="contexto">Evalúa cómo la inflación reduce porcentualmente la capacidad de ahorro y la estabilidad monetaria familiar.</p>
+            <div class="modal-grid">
+                <form id="form-poder" onsubmit="event.preventDefault(); calcularPoderAdquisitivo();">
+                    <div class="form-group"><label>Ingreso Fijo Familiar Neto (Bs):</label><input type="number" id="pod-ingreso" required min="1"></div>
+                    <div class="form-group"><label>Historial de Gastos Totales Previos (Bs):</label><input type="number" id="pod-gasto-ant" required min="0"></div>
+                    <div class="form-group"><label>Monto de Gastos Indexados Actuales (Bs):</label><input type="number" id="pod-gasto-act" required min="0"></div>
+                    <div class="btn-group">
+                        <button type="submit">Analizar Salario</button>
+                        <button type="button" class="btn-clear" onclick="limpiarFormulario('form-poder', 'res-poder')">Limpiar</button>
+                    </div>
+                </form>
+                <div class="resultado-box" id="res-poder"><h3>Resultados:</h3><p>Introduce datos válidos para procesar.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="info-footer">
+            <div>
+                <h3>Conclusiones Educativas</h3>
+                <p>Las alteraciones por especulación impactan directamente la microeconomía familiar. Esta plataforma ayuda a comprender de forma objetiva y analítica las dinámicas comerciales del mercado boliviano.</p>
+            </div>
+            <div>
+                <h3>Información Académica</h3>
+                <p>Materia: <strong>Programación Web I</strong><br>Estudiante: <strong>Matias Augusto Mollo Chino</strong><br>Universidad Mayor de San Andrés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
